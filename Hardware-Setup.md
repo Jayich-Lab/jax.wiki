@@ -1,0 +1,13 @@
+# Hardware setup
+
+This part describes how to set up a new Sinara system.
+
+* Make sure the system's hardware is connected correctly (EEM ports, clock connections) and get a json file corresponding to the system connections. For a M-labs supported system, the file might be in https://git.m-labs.hk/M-Labs/sinara-systems/src/branch/master, or the file can be edited based on other json configuration files.
+
+* Connect the Sinara system with DC power, ethernet, and external clock if applicable. I think external clock needs to be applied before the DC power but I am not sure. Find the ip address and change the ip address if needed (see manual).
+
+* Setup the software [software setup].
+
+* Download or compile the gateware for kasli. If the system is supported by M-labs, likely a command `conda install artiq-board-kasli-ucsb` would work. This will download a gateware corresponding to the `artiq` version in the software setup. `ucsb` should be replaced by the variant name, found as the filename in https://git.m-labs.hk/M-Labs/sinara-systems/src/branch/master. If compiling, follow https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate. Flash the kasli with the new gateware (see manual).
+
+* Generate a devices.py file from the json configuration file. This file can be generated automatically with `python -m artiq.frontend.artiq_ddb_template your_variant.json -o device_db.py`. The devices.py file should be placed in the folder that `artiq_master` runs in.
