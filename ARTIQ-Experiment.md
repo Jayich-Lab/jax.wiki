@@ -14,7 +14,7 @@ An experiment is scheduled in one of the pipelines. Each pipeline holds a queue 
 
 ### Kernel and host
 
-In the `run` function, the experiment may talk to the hardware. All control of the hardware needs to happen as `@kernel` functions. Such kernel functions use "ARTIQ python", which is a subset of the python language. Check the manual for the syntax / keyword supported. See [ARTIQ python] for some additional notes. Kernel functions may do remote process call (RPC),  `@rpc`, to run code from the host (computer). Such functions may return values from host to device, as long as the values are ARTIQ python compatible.
+In the `run` function, the experiment may talk to the hardware. All control of the hardware needs to happen as `@kernel` functions. Such kernel functions use "ARTIQ python", which is a subset of the python language. Check the manual for the syntax / keyword supported. See [ARTIQ python](https://github.com/Jayich-Lab/jax/wiki/ARTIQ-Python) for some additional notes. Kernel functions may do remote process call (RPC),  `@rpc`, to run code from the host (computer). Such functions may return values from host to device, as long as the values are ARTIQ python compatible.
 
 Each time the host calls a kernel function, it would take time on the order of 1 to 10 seconds to compile the kernel code. Therefore, loops should be done in the kernel rather than the host code if possible.
 
