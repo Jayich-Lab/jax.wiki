@@ -32,10 +32,6 @@ When used with a repository to store experiments, in the dashboard experiment sc
 
 ## Our experiment structure
 
-### Misc/utility experiments
-
-We have a few utility experiments in `__experiment_repo__.experiments.misc`. These experiments are for special purposes (initialization or background running).
-
 ### Base experiments
 
 Base experiments helps to write the `run` function.
@@ -59,6 +55,10 @@ In experiment-specific repository there should be one additional environment inh
 ### Experiments we run
 
 Experiments we run (note the distinction from a base experiment) need to inherit from a base experiment and an environment. The inheritance order must be (base_experiment, environment). Experiments we run should be placed in `__experiment_repo__/experiments`. See the experiments in jax/experiments/examples for some examples.
+
+### Misc/utility experiments
+
+We have a few utility experiments in `__experiment_repo__.experiments.misc`. These experiments are for special purposes (initialization or background running).
 
 ### Pulse sequences
 
