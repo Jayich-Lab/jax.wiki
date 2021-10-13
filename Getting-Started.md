@@ -9,7 +9,7 @@ ARTIQ is software that allows real-time communication with ARTIQ-compatible hard
 
 An distinction of ARTIQ with some other control platform (e.g., pulser) is that you can write code to run in Kasli. This allows writing complex pulse sequences without worrying about using up the memory in the device, and allows pulse sequences to be changed in real time.
 
-The ARTIQ documentation is likely the most helpful source (though not complete and may be slightly outdated). If you are working with a new system, the first step is to establish communication between the computer and the Kasli, and run some simple test programs (_e.g._, TTL outputs).
+The ARTIQ documentation is likely the most helpful source (though not complete and may be slightly outdated). If you are working with a new system, the first step is to establish communication between the computer and the Kasli, and run some simple test programs (_e.g._, TTL outputs). If you want to learn how to program an existing device, the most important sections are from "ARTIQ Real-Time I/O Concepts" to "Core drivers reference".
 
 ## Set up hardware and software
 
