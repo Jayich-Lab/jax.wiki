@@ -1,6 +1,4 @@
-# Hardware setup
-
-This part describes how to set up a new Sinara system.
+This page describes how to set up a new Sinara system.
 
 * Make sure the system's hardware is connected correctly (EEM ports, clock connections) and get a json file corresponding to the system connections. For a M-labs supported system, the file might be in https://git.m-labs.hk/M-Labs/sinara-systems/src/branch/master, or the file can be edited based on other json configuration files.
 
@@ -11,3 +9,16 @@ This part describes how to set up a new Sinara system.
 * Download or compile the gateware for kasli. If the system is supported by M-labs, likely a command `conda install artiq-board-kasli-ucsb` would work. This will download a gateware corresponding to the `artiq` version in the software setup. `ucsb` should be replaced by the variant name, found as the filename in https://git.m-labs.hk/M-Labs/sinara-systems/src/branch/master. If compiling, follow https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate. Flash the kasli with the new gateware (see manual).
 
 * Generate a devices.py file from the json configuration file. This file can be generated automatically with `python -m artiq.frontend.artiq_ddb_template your_variant.json -o device_db.py`. The devices.py file should be placed in the folder that `artiq_master` runs in.
+
+## Changing a TTL bank between output and input
+
+TODO
+
+## Setting up external clock for a kasli
+
+We can use a 125 MHz clock for the kasli. If the DDSes gets the clock directly from the kasli (default), no hardware change inside of the kasli box is needed. However, the json file, and therefore the gateware and the devices.py file need to be changed.
+
+* Add a `"ext_ref_frequency": 125e6,` line in the base object of the json file.
+* Recompile the gateware (or contact M-Labs to get it if the setup is supported by them).
+* Flash the kasli with the new gateware.
+* Generate devices.py and replace the old one.
