@@ -13,7 +13,7 @@ The ARTIQ documentation is likely the most helpful source (though not complete a
 
 ## Set up hardware and software
 
-Follow [hardware setup] and [software setup] pages.
+Follow [hardware setup](https://github.com/Jayich-Lab/jax/wiki/Hardware-Setup) and [software setup](https://github.com/Jayich-Lab/jax/wiki/Software-Setup) pages.
 
 ## Run ARTIQ control software
 
@@ -29,8 +29,8 @@ GUI clients should be written as ARTIQ applets. Applets can be created dynamical
 
 Use `$python -m __applet_path__` in the applet window of the dashboard to run an applet. The `__applet_path__` is the same as how you would import the module (e.g., `$python -m jax.applets.dds`).
 
-See [ARTIQ applets] for more details about writing an applet.
+See [ARTIQ applets](https://github.com/Jayich-Lab/jax/wiki/ARTIQ-Applets) for more details about writing an applet.
 
 ## ARTIQ experiment
 
-ARTIQ experiments can be used to control both sinara hardware or any other hardware. See [ARTIQ experiments] for more details.
+ARTIQ experiments can be used to control both sinara hardware or any other hardware. See [ARTIQ experiments](https://github.com/Jayich-Lab/jax/wiki/ARTIQ-Experiment) for more details.
