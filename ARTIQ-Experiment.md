@@ -36,9 +36,9 @@ When used with a repository to store experiments, in the dashboard experiment sc
 
 Base experiments helps to write the `run` function.
 
-`jax.experiments.jax_experiment.JaxExperiment` is the lowest experiment level an experiment should inherit. It does not contain useful code as of now. It only inherits from `artiq.experiment.Experiment` and modifies the parent to be compatible with our experiment inheritance structure.
+`jax.JaxExperiment` is the lowest experiment level an experiment should inherit. It does not contain useful code as of now. It only inherits from `artiq.experiment.Experiment` and modifies the parent to be compatible with our experiment inheritance structure.
 
-We should add more base experiments in `jax.experiments` that handles 1D and 2D scans. They should inherit from `JaxExperiment`.
+We should add more base experiments in `jax.base.experiments` that handles 1D and 2D scans. They should inherit from `JaxExperiment`.
 
 Experiment-specific base experiments may be helpful too. For example, a base experiment that initializes the ion in a specific Zeeman level in the ground state may be helpful.
 
@@ -46,20 +46,20 @@ Experiment-specific base experiments may be helpful too. For example, a base exp
 
 Environments helps to write all three functions, `build`, `prepare`, and `run`, and it contains helper functions to do specific work.
 
-`jax.experiments.jax_environment.JaxEnvironment` is the lowest environment level. It handles connection to labrad and have helper functions for data saving, parameter and drift tracker handling).
+`jax.JaxEnvironment` is the lowest environment level. It handles connection to labrad and have helper functions for data saving, parameter and drift tracker handling).
 
-`jax.experiments.sinara_environment.SinaraEnvironment` inherits from `JaxEnvironment` and includes helper functions for handling the sinara device (e.g. turning off all DDSes at the start of the experiment, resetting hardware at the end).
+`jax.SinaraEnvironment` inherits from `JaxEnvironment` and includes helper functions for handling the sinara device (e.g. turning off all DDSes at the start of the experiment, resetting hardware at the end).
 
 In experiment-specific repository there should be one additional environment inheriting from `JaxEnvironment` or `SinaraEnvironment` (dependent on whether it controls sinara hardware), and the environment should define additional helper functions for experiment-specific work (e.g. define experiment-specific parameters).
 
 ### Experiments we run
 
-Experiments we run (note the distinction from a base experiment) need to inherit from a base experiment and an environment. The inheritance order must be (base_experiment, environment). Experiments we run should be placed in `__experiment_repo__/experiments`. See the experiments in jax/experiments/examples for some examples.
+Experiments we run (note the distinction from a base experiment) need to inherit from a base experiment and an environment. The inheritance order must be (base_experiment, environment). Experiments we run should be placed in `__experiment_repo__/experiments`. See the experiments in jax/examples/experiments for some examples.
 
-### Misc/utility experiments
+### Tool experiments
 
-We have a few utility experiments in `__experiment_repo__.experiments.misc`. These experiments are for special purposes (initialization or background running).
+Tool experiments should be placed in `__experiment_repo__.experiments.tools`. These experiments are for special purposes (e.g., initialization or background running).
 
 ### Pulse sequences
 
-An experiment that uses the ARTIQ hardware has a corresponding pulse sequence defined. The pulse sequence defines the RTIO control code, and can have nested sub pulse sequences. All pulse sequences are based on the `jax.sequences.Sequence` class, and should be placed in `__experiment_repo__/sequences`.
+An experiment that uses the ARTIQ hardware has a corresponding pulse sequence defined. The pulse sequence defines the RTIO control code, and can have nested sub pulse sequences. All pulse sequences are based on the `jax.Sequence` class, and should be placed in `__experiment_repo__/sequences`.
