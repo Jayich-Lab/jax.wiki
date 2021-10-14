@@ -53,3 +53,7 @@ Some other links about setup:
 * There are some errors that only shows in the core device log, but not in the artiq_master log, including sequence error, collisions, and busy error. See the documentation.
 
 * Empty array cannot be used in the kernel code, see https://github.com/m-labs/artiq/issues/1669.
+
+## Applets
+
+If an applet based on JaxApplet (using labrad) raises a `ReactorAlreadyInstalledError`, it is likely due to an incorrect labrad import. For an applet, all labrad imports need to happen after `twisted.internet.asyncioreactor` has been installed. If an experiment imports labrad before `prepare()` is loaded into the experiment browser, it would induce this error when starting a new applet too (tricky to debug!).
