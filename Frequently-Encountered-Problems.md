@@ -56,4 +56,4 @@ Some other links about setup:
 
 ## Applets
 
-If an applet based on JaxApplet (using labrad) raises a `ReactorAlreadyInstalledError`, it is likely due to an incorrect labrad import. For an applet, all labrad imports need to happen after `twisted.internet.asyncioreactor` has been installed. If an experiment imports labrad before `prepare()` is loaded into the experiment browser, it would induce this error when starting a new applet too (tricky to debug!).
+If an applet based on JaxApplet raises a `ReactorAlreadyInstalledError`, it is likely due to an incorrect labrad import. For an applet, all labrad imports need to happen after `twisted.internet.asyncioreactor` has been installed. If any class or module in `jax/__init__.py` imports labrad when loading, it would raise this error too.
