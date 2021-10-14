@@ -38,6 +38,8 @@ _(control only)_ Install additional packages for controlling hardware. See the c
 
 _(control only)_ Clone [`jax`](https://github.com/Jayich-Lab/jax) to "C:\Users\scientist\code".
 
+_(control only)_ Clone [`artiq`](https://github.com/Jayich-Lab/artiq) to "C:\Users\scientist\code". Add "C:\Users\scientist\code\artiq" to `PYTHONPATH` environment variable.
+
 _(control only)_ Choose a data folder, likely "C:\Users\scientist\data\__computer_name__". Define environment variable `H5FOLDER` as this folder. Also set "artiq_master_directory" key in `artiq_config.py` to this folder. `artiq_master` will run in this folder. Sync this folder to "My Drive\data\__computer_name__" daily. Copy devices.db (see [Hardware Setup](https://github.com/Jayich-Lab/jax/wiki/Hardware-Setup)) to this folder.
 
 _(control only)_ The computer may have a repository storing experiment-specific control code (e.g., spock/bones). The repository should be cloned in the "code" folder if not already there. Experiment-specific applets and experiments should be placed in this repository (ARTIQ experiment repository). Change "artiq_master_command" in `artiq_config.py` to `artiq_master -g -r __repository_path__ --bind=__ip_address__`. `-g` allows repository version control with ARTIQ experiments, i.e., only code that has been committed will be used when running an experiment. [Git hooks](https://github.com/Jayich-Lab/artiq_exps/tree/main/.githooks) can be used to automatically refresh the repository. `__ip_address__` is the public IP address of the computer.
