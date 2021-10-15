@@ -10,7 +10,7 @@ All code should be stored in "C:\Users\scientist\code" (needs to be included in 
 
 ### Create a python environment
 
-The following code creates a new environment named `artiq` with ARTIQ with required packages. These are copied from the ARTIQ manual (with change of the new environment name) and refer to the manual if the following commands do not work. Currently we use ARTIQ 7 which is the beta version of ARTIQ. When ARTIQ 7 becomes stable we should likely use `https://conda.m-labs.hk/artiq` in the first command below.
+The following code creates a new environment named `artiq` with ARTIQ with required packages. Currently we use ARTIQ 7 which is the beta version of ARTIQ. When ARTIQ 7 becomes stable we should likely use `https://conda.m-labs.hk/artiq` in the first command below.
 
 ```bat
 conda config --prepend channels https://conda.m-labs.hk/artiq-beta
