@@ -57,3 +57,7 @@ Some other links about setup:
 ## Applets
 
 If an applet based on JaxApplet raises a `ReactorAlreadyInstalledError`, it is likely due to an incorrect labrad import. For an applet, all labrad imports need to happen after `twisted.internet.asyncioreactor` has been installed. If any class or module in `jax/__init__.py` imports labrad when loading, it would raise this error too.
+
+## How to connect to the artiq using another network interface.
+
+ARTIQ master only runs on one network interface (default `::1` which is `127.0.0.1`). Port forwarding is needed to listen to ARTIQ on another interface (PCS, labradors). Run `netsh interface portproxy add v4tov4 listenport=__port__ listenaddress=__interface_address__ connectport=__port__ connectaddress=127.0.0.1`. Replace `__interface_address__` with the IP address of the interface to connect to. Replace `__port__` to [ports needed](https://m-labs.hk/artiq/manual-beta/default_network_ports.html). For opening a dashboard, ports 3250, 3251, and 1067 are needed. You might need to add those ports to the firewall inbound allowed rules too.
