@@ -54,6 +54,8 @@ Some other links about setup:
 
 * Empty array cannot be used in the kernel code, see https://github.com/m-labs/artiq/issues/1669.
 
+* Although not explicitly said in the documentation, some functions that interacts with the devices (e.g. `AD9910.set_mu`) changes the time cursor too.
+
 ## Applets
 
 If an applet based on JaxApplet raises a `ReactorAlreadyInstalledError`, it is likely due to an incorrect labrad import. For an applet, all labrad imports need to happen after `twisted.internet.asyncioreactor` has been installed. If any class or module in `jax/__init__.py` imports labrad when loading, it would raise this error too.
