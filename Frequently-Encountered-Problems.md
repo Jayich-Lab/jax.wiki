@@ -50,6 +50,8 @@ Some other links about setup:
 
 * Sequence error: See the documentation, https://github.com/m-labs/artiq/issues/1081, and https://github.com/m-labs/artiq/issues/1637. Note that you will not see an exception for this error in the dashboard or in command-line output of artiq_master. You can see it in the core device log (`artiq_coremgmt log`). Note that this error can lead to many different results on the output pulse sequence. We have seen this error leading to disappearing of some DDS/TTL pulses, amplitude ramping when it should be constant, later pulse sequence error dependent on the state of a proceeding pulse, experiment stuck in run state and cannot finish, adding in RPCs or time delays changing the sequence behavior. See the links for possible ways to resolve the problem. Generally we should avoid rewinding a sequence too many times (try programming the sequence from early events to later events), avoid using pulses that spans many other events (separate a single `pulse` or `pulse_mu` to `on` and `off` events in such a case), and avoid doing many events at the same timestamp (they can be offset by 1 RTIO cycle, see `core.ref_multiplier`).
 
+* Collisions: One tricky case of these is when setting multiple DDSes on the same urukul at the same time. `set_mu` of different channels on the same urukul must be separated by enough time. `with parallel` can sometimes lead to this error.
+
 * There are some errors that only shows in the core device log, but not in the artiq_master log, including sequence error, collisions, and busy error. See the documentation.
 
 * Empty array cannot be used in the kernel code, see https://github.com/m-labs/artiq/issues/1669.
