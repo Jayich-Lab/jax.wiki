@@ -22,3 +22,11 @@ We can use a 125 MHz clock for the kasli. If the DDSes gets the clock directly f
 * Recompile the gateware (or contact M-Labs to get it if the setup is supported by them).
 * Flash the kasli with the new gateware.
 * Generate devices.py and replace the old one.
+
+## Use Docker to build firmware
+
+Nix installation in ubuntu docker: See https://github.com/OdysLam/ddapptools/blob/main/docker/Dockerfile
+
+Shares host files with a docker container (useful for sharing installation file of Xilinx Vivado): https://stackoverflow.com/a/24641998/4696323
+
+Current version of Vivado used by m-labs is 2021.1 (See https://git.m-labs.hk/M-Labs/nix-scripts/src/branch/master/artiq-fast/vivado.nix)
