@@ -29,6 +29,8 @@ Follow the documentation for first-time setup. Some part of the documentation ma
 
 * Check the "device_db.py" file is correct. If the hardware is updated or new gateware is added (for example, clock source is changed, or edge counters are added/removed), "device_db.py" file needs to be updated. Sébastien at M-Labs should be able to provide the correct file. We can generate the correct file too. See "Developing ARTIQ" in the manual and links below.
 
+* Cannot install driver with Zadig on Windows: Sometimes it says driver installation is aborted but it still might be possible to use the USB connection with no problem.
+
 * We have run into issues with ribbon eurocard extension module (EEM) cables. Some cables they sent to us were shorted between pins. M-Labs said the issue should be resolved with new cables.
 
 Some other links about setup:
