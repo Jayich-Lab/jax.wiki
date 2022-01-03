@@ -54,7 +54,7 @@ Some other links about setup:
 
 * Collisions: One tricky case of these is when setting multiple DDSes on the same urukul at the same time. `set_mu` of different channels on the same urukul must be separated by enough time. `with parallel` can sometimes lead to this error.
 
-* There are some errors that only shows in the core device log, but not in the artiq_master log, including sequence error, collisions, and busy error. See the documentation.
+* There are some errors that only shows in the core device log, but not in the artiq_master log, including sequence error, collisions, and busy error. See the documentation. Note: after https://github.com/m-labs/artiq/pull/1791, some of the these errors will be shown in the artiq_master log. There might still be problems with DRTIO though.
 
 * Empty array cannot be used in the kernel code, see https://github.com/m-labs/artiq/issues/1669.
 
