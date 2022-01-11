@@ -10,20 +10,24 @@ All code should be stored in "C:\Users\scientist\code" (needs to be included in 
 
 ### Create a python environment
 
-The following code creates a new environment named `artiq` with ARTIQ with required packages. Currently we use ARTIQ 7 which is the beta version of ARTIQ. When ARTIQ 7 becomes stable we should likely use `https://conda.m-labs.hk/artiq` in the first command below.
+The following code creates a new environment named `artiq` with ARTIQ with required packages. Currently we use ARTIQ 7 which is the beta version of ARTIQ. When ARTIQ 7 becomes stable we should likely use `https://conda.m-labs.hk/artiq` in the first command below. Clone our artiq repo (Jayich-Lab/artiq) to the `code` folder.
 
 ```bat
 conda config --prepend channels https://conda.m-labs.hk/artiq-beta
 conda config --append channels conda-forge
 conda create -n artiq python=3.8
-activate artiq
-conda install artiq
 ```
 
 To activate the environment, run
 
 ```bat
 activate artiq
+```
+
+Run the following code to install `conda-build` (`conda develop` depends on it) and install artiq in the developer mode.
+```bat
+conda install conda-build
+conda develop C:\Users\scientist\code\artiq
 ```
 
 Install packages required by LabRAD in this environment too. `cd` to "C:\Users\scientist\code\pydux", and then run
