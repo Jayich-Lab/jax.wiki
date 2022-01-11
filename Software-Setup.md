@@ -10,7 +10,7 @@ All code should be stored in "C:\Users\scientist\code" (needs to be included in 
 
 ### Create a python environment
 
-The following code creates a new environment named `artiq` with ARTIQ with required packages. Currently we use ARTIQ 7 which is the beta version of ARTIQ. When ARTIQ 7 becomes stable we should likely use `https://conda.m-labs.hk/artiq` in the first command below. Clone our artiq repo (Jayich-Lab/artiq) to the `code` folder.
+The following code creates a new environment named `artiq` with ARTIQ with required packages. Currently we use ARTIQ 7 which is the beta version of ARTIQ. When ARTIQ 7 becomes stable we should likely use `https://conda.m-labs.hk/artiq` in the first command below. Clone [`artiq`](https://github.com/Jayich-Lab/artiq) to "C:\Users\scientist\code".
 
 ```bat
 conda config --prepend channels https://conda.m-labs.hk/artiq-beta
@@ -41,8 +41,6 @@ _(control only)_ Install additional packages for controlling hardware. See the c
 ### Set up additional code bases
 
 _(control only)_ Clone [`jax`](https://github.com/Jayich-Lab/jax) to "C:\Users\scientist\code".
-
-_(control only)_ Clone [`artiq`](https://github.com/Jayich-Lab/artiq) to "C:\Users\scientist\code". Add "C:\Users\scientist\code\artiq" to `PYTHONPATH` environment variable.
 
 _(control only)_ Create `C:\Users\scientist\code\artiq_master` folder, and this is the folder we run `artiq_master` in. Set "artiq_master_directory" key in `artiq_config.py` to this folder. Copy devices.db (see [Hardware Setup](https://github.com/Jayich-Lab/jax/wiki/Hardware-Setup)) to this folder.
 
