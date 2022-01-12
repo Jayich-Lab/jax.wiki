@@ -24,10 +24,11 @@ To activate the environment, run
 activate artiq
 ```
 
-Run the following code to install `conda-build` (`conda develop` depends on it) and install artiq in the developer mode.
+Run the following code to and install artiq in the developer mode. We use `setup.py` directly rather than `conda develop` as `conda develop` does not handle entry points (commands such as `artiq_master` would be missing).
+
 ```bat
-conda install conda-build
-conda develop C:\Users\scientist\code\artiq
+cd C:\Users\scientist\code\artiq
+python setup.py develop
 ```
 
 Install packages required by LabRAD in this environment too. `cd` to "C:\Users\scientist\code\pydux", and then run
