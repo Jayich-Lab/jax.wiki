@@ -10,7 +10,7 @@ This page describes how to set up a new Sinara system.
 
 * Generate a devices.py file from the json configuration file. This file can be generated automatically with `python -m artiq.frontend.artiq_ddb_template your_variant.json -o device_db.py`. The devices.py file should be placed in the folder that `artiq_master` runs in.
 
-* After all connections are made, try to ping `192.168.1.75` (Default sinara system IP) from the control computer. If this can be successfully done, the computer and the hardware are connected to the same network. Follow the ARTIQ manual to change the hardware IP to a different address (currently 76 is used for enterprise, and 77 is used for d7). Update this wiki page when setting up new hardware.
+* After all connections are made, try to ping `192.168.1.75` (Default sinara system IP) from the control computer. If this can be successfully done, the computer and the hardware are connected to the same network. Follow the ARTIQ manual to change the hardware IP to a different address (currently 76 is used for enterprise, and 77 is used for d7). Change the IP address in `devices.py` accordingly. Update this wiki page when setting up new hardware.
 
 ## Changing a TTL bank between output and input
 
