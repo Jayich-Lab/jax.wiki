@@ -29,6 +29,7 @@ Run the following code to and install artiq in the developer mode. We use `setup
 ```bat
 cd C:\Users\scientist\code\artiq
 python setup.py develop
+conda install artiq --only-deps
 ```
 
 Install packages required by LabRAD in this environment too. `cd` to "C:\Users\scientist\code\pydux", and then run
