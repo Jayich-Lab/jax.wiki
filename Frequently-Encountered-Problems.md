@@ -37,6 +37,7 @@ Some other links about setup:
 * https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate (Details about building a firmware by yourself)
 * https://nixbld.m-labs.hk/project/artiq/channel/latest (You should be able to find the UCSB variant here)
 * https://github.com/m-labs/artiq/issues/1207 (Using multiple types of DDSes with a single Kasli)
+* https://forum.m-labs.hk/d/195-problems-building-gateware ("No space left on device" error)
 
 ## Experiment
 
