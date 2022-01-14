@@ -15,7 +15,7 @@ Useful links:
 * [DAX](https://gitlab.com/duke-artiq): Duke wrappers for ARTIQ experiments.
 * [Other resources](https://m-labs.hk/experiment-control/resources/)
 
-If you have an issue/question (that cannot be resolved within the group), you can either raise an issue on the ARTIQ repo, or ask a question on the forum. The M-Labs developers are fairly responsive on both platforms. For a question very specific to our group, you can also send an email directly to M-Labs (where we purchase our sinara hardware from), _e.g._, Sébastien Bourdeauducq at sb@m-labs.hk.
+If you have an issue/question (that cannot be resolved within the group), you can either raise an issue on the ARTIQ repo, or ask a question on the forum. The M-Labs developers are fairly responsive on both platforms. For a question very specific to our group, you can also send an email directly to M-Labs (where we purchase our sinara hardware from): helpdesk@m-***s.hk (*** replaced by "lab").
 
 ## Setup
 
