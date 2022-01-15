@@ -27,6 +27,7 @@ activate artiq
 Run the following code to and install artiq in the developer mode. We use `setup.py` directly rather than `conda develop` as `conda develop` does not handle entry points (commands such as `artiq_master` would be missing).
 
 ```bat
+pip install PyQt5 pyqtgraph  # conda will install an old version, so we use pip here.
 cd C:\Users\scientist\code\artiq
 python setup.py develop
 conda install artiq --only-deps
