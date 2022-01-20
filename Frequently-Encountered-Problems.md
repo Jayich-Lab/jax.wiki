@@ -33,6 +33,8 @@ Follow the documentation for first-time setup. Some part of the documentation ma
 
 * We have run into issues with ribbon eurocard extension module (EEM) cables. Some cables they sent to us were shorted between pins. M-Labs said the issue should be resolved with new cables.
 
+* We have also run into issues with network (e.g. `artiq_coremgmt log` does not work). We found out the MTU was set incorrectly on the interface (usually 1500).
+
 Some other links about setup:
 * https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate (Details about building a firmware by yourself)
 * https://nixbld.m-labs.hk/project/artiq/channel/latest (You should be able to find the UCSB variant here)
