@@ -9,7 +9,32 @@ ARTIQ is software that allows real-time communication with ARTIQ-compatible hard
 
 An distinction of ARTIQ with some other control platform (e.g., pulser) is that you can write code to run in Kasli. This allows writing complex pulse sequences without worrying about using up the memory in the device, and allows pulse sequences to be changed in real time.
 
-The ARTIQ documentation is likely the most helpful source (though not complete and may be slightly outdated). If you are working with a new system, the first step is to establish communication between the computer and the Kasli, and run some simple test programs (_e.g._, TTL outputs). If you want to learn how to program an existing device, the most important sections are from "ARTIQ Real-Time I/O Concepts" to "Core drivers reference".
+The ARTIQ documentation is likely the most helpful source (though not complete and may be slightly outdated). If you are working with a new system, the first step is to establish communication between the computer and the Kasli, and run some simple test programs (_e.g._, TTL outputs).
+
+
+### Writing experiments
+To understand ARTIQ, start by reading the important chapters in the ARTIQ manual. For writing an experiment you should read through the following (sequential) sections of the ARTIQ beta manual:
+
+* [ARTIQ Real-Time I/O Concepts](https://m-labs.hk/artiq/manual-beta/rtio.html) 
+* [Getting started with the core language](https://m-labs.hk/artiq/manual-beta/getting_started_core.html) 
+* [Compiler](https://m-labs.hk/artiq/manual-beta/compiler.html) 
+* [Getting started with the management system](https://m-labs.hk/artiq/manual-beta/getting_started_mgmt.html)
+ [Core Device](https://m-labs.hk/artiq/manual-beta/core_device.html), [Management system](https://m-labs.hk/artiq/manual-beta/management_system.html), and [The environment](https://m-labs.hk/artiq/manual-beta/environment.html) through [Getting started with the management system](). 
+
+When you write an experiment, you will also need to refer to 
+* [Core language reference](https://m-labs.hk/artiq/manual-beta/core_language_reference.html)
+* [Core drivers reference](https://m-labs.hk/artiq/manual-beta/core_drivers_reference.html) 
+
+..._a lot_.
+
+
+### Computer setup and management
+To understand how ARTIQ is setup on a computer read:
+
+* [Management system](https://m-labs.hk/artiq/manual-beta/management_system.html) 
+* [The environment](https://m-labs.hk/artiq/manual-beta/environment.html)
+
+When managing ARTIQ on a computer [Utilities](https://m-labs.hk/artiq/manual-beta/utilities.html) is helpful.
 
 ## Set up hardware and software
 
