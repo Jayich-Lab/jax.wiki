@@ -19,7 +19,6 @@ To understand ARTIQ, start by reading the important chapters in the ARTIQ manual
 * [Getting started with the core language](https://m-labs.hk/artiq/manual-beta/getting_started_core.html) 
 * [Compiler](https://m-labs.hk/artiq/manual-beta/compiler.html) 
 * [Getting started with the management system](https://m-labs.hk/artiq/manual-beta/getting_started_mgmt.html)
- [Core Device](https://m-labs.hk/artiq/manual-beta/core_device.html), [Management system](https://m-labs.hk/artiq/manual-beta/management_system.html), and [The environment](https://m-labs.hk/artiq/manual-beta/environment.html) through [Getting started with the management system](). 
 
 When you write an experiment, you will also need to refer to 
 * [Core language reference](https://m-labs.hk/artiq/manual-beta/core_language_reference.html)
