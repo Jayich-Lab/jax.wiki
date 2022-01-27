@@ -1,1 +1,1 @@
-TO DO.
+For writing applets, the best examples are [dds](https://github.com/Jayich-Lab/jax/blob/main/tools/applets/dds.py) (each channel is the same, repeated for a few times), and [pmt](https://github.com/Jayich-Lab/jax/blob/main/tools/applets/pmt.py) (a simple GUI that don't have repeated elements). They represent two typical categories of applets.
