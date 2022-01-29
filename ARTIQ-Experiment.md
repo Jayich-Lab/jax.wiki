@@ -10,7 +10,7 @@ ARTIQ experiments derive from a base experiment class and a base environment cla
 
 All base environment classes inherit from `artiq.language.environment.HasEnvironment`. This class provides functionalities with getting sinara devices, saving data (using ARTIQ-specific protocols that we don't use), loading parameters (using ARTIQ-specific protocols that we don't use). We built a few base environment classes on top of it to implement our protocols and to help writing an ARTIQ experiment.
 
-`jax.JaxEnvironment` (see `jax/__init__.py`) inherits directly from the `HasEnvironment` class and helps with connecting to labrad, loading parameters and drift trackers, and saving data. This class overloads some functions in the `HasEnvironment` class, e.g. `set_dataset`., to implement how we save data. This environment should be used if you write an experiment that does not need the sinara system (e.g. an experiment for monitoring wavemeter frequencies). With an computer that has no sinara hardware connected, this should be the base environment to build upon.
+`jax.JaxEnvironment` (see `jax/__init__.py`) inherits directly from the `HasEnvironment` class and helps with connecting to labrad, loading parameters (parameter bank server) and drift trackers (drift tracker server), and saving data (vault server). This class overloads some functions in the `HasEnvironment` class, e.g. `set_dataset`., to implement how we save data. This environment should be used if you write an experiment that does not need the sinara system (e.g. an experiment for monitoring wavemeter frequencies). With an computer that has no sinara hardware connected, this should be the base environment to build upon.
 
 `jax.SinaraEnvironment` inherits `jax.JaxEnvironment` and it adds helper functions for controlling the sinara system. For example, `turn_off_all_ddses` turns off all DDSes that an experiment uses, and should typically be called at the beginning of an experiment. Another example is `reset_sinara_hardware` which resets all DDSes and TTLs to pre-experiment values, which should be called at the end of an experiment.
 
@@ -66,7 +66,7 @@ We can run an ARTIQ experiment from the scheduler. Another way to run the experi
 
 If you use the `-g` repository mode when starting the ARTIQ master, it will only use the code from the last commit. Uncommitted code is not used.
 
-### Pulse sequences
+## Pulse sequences
 
 An experiment that uses the ARTIQ hardware typically has a corresponding pulse sequence. The pulse sequence defines the RTIO control code, and can have nested sub pulse sequences. All pulse sequences are based on the `jax.Sequence` class, and should be placed in `__experiment_repo__/sequences`.
 
