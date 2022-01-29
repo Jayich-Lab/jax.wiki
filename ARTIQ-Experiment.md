@@ -1,14 +1,12 @@
 ARTIQ experiments perform programmed sequences of control, analysis, and data saving. ARTIQ experiments are almost the sole method to interact with ARTIQ controlled hardware (_e.g._, Urukuls, TTLs). Therefore, even basic functionalities of ARTIQ control, such as turning on/off a DDS channel, needs to be done using an experiment.
 
-## Basics of ARTIQ experiments
+Some of the information in this page can be found in the manual, and some important parts are summarized here. Check the ARTIQ manual for the details. We also extend on the ARTIQ experiment structure.
 
-Some of the information in this section can be found in the manual, and some important parts are summarized here. Check the ARTIQ manual for the details. We also extend on the ARTIQ experiment structure.
-
-### ARITQ experiment inheritance structure
+## ARITQ experiment inheritance structure
 
 ARTIQ experiments derive from a base experiment class and a base environment class. Specific details, such as experiment-specific parameters, pulse sequence, and data analysis (if applicable), are defined in the base experiment class. Utility functions, such as data saving protocol, helper functions to set DDS/TTL, are defined in the base environment class.
 
-#### Base environments
+### Base environments
 
 All base environment classes inherit from `artiq.language.environment.HasEnvironment`. This class provides functionalities with getting sinara devices, saving data (using ARTIQ-specific protocols that we don't use), loading parameters (using ARTIQ-specific protocols that we don't use). We built a few base environment classes on top of it to implement our protocols and to help writing an ARTIQ experiment.
 
@@ -16,9 +14,9 @@ All base environment classes inherit from `artiq.language.environment.HasEnviron
 
 `jax.SinaraEnvironment` inherits `jax.JaxEnvironment` and it adds helper functions for controlling the sinara system. For example, `turn_off_all_ddses` turns off all DDSes that an experiment uses, and should typically be called at the beginning of an experiment. Another example is `reset_sinara_hardware` which resets all DDSes and TTLs to pre-experiment values, which should be called at the end of an experiment.
 
-Typically, there should be another one or two base environments inheriting from `JaxEnvironment` and/or `SinaraEnvironment` to implement setup-specific functions. 
+Typically, there should be another one or two base environments inheriting from `JaxEnvironment` and/or `SinaraEnvironment` to implement setup-specific functions.
 
-#### Base experiments
+### Base experiments
 
 All base experiment classes inherit from `artiq.language.environment.Experiment`.
 
@@ -28,7 +26,7 @@ All base experiment classes inherit from `artiq.language.environment.Experiment`
 
 There should be many base experiment classes inheriting from `JaxExperiment` or `Scan` to implement experiment-specific functions.
 
-#### ARTIQ experiments
+### ARTIQ experiments
 
 An ARTIQ experiment can be run in the ARTIQ scheduler. We refer to this class as `ExperimentA` below. It should inherit from a base experiment `BaseExperimentA` (the first parent class), and a base environment `BaseEnvironment` (the second parent class). Typically `BaseExperimentA` is the experiment-specific one inheriting from `JaxExperiment` or `Scan`, and `BaseEnvironment` is the setup-specific one inheriting from `JaxEnvironment` or `SinaraEnvironment`.
 
@@ -46,7 +44,7 @@ Inherited function execution order:
 
 `analyze`: `ExperimentA` (NI) - `BaseExperimentA` (maybe implemented) - `Experiment`.
 
-### ARTIQ experiment code structure
+## ARTIQ experiment code structure
 
 There are four functions that users can implement for an experiment: `build`, `prepare`, `run`, and `analyze`.
 
@@ -57,6 +55,20 @@ The `prepare` function is called when the experiment is ready to be run (after `
 The `run` function is called when the last experiment in the queue finishes running. All code that interacts with the sinara hardware should be defined in this function.
 
 The `analyze` function is called after the `run` function finishes. It cannot interact with the sinara hardware. This function does not have to be implemented.
+
+## Experiment file structure
+
+All ARTIQ experiments for an experiment setup should be placed in a single repository. We use the [`--experiment-subdir` argument](https://m-labs.hk/artiq/manual-beta/management_system.html?highlight=artiq_master#repository) to limit looking for ARTIQ experiments in a single folder to avoid long time scanning through all repository files and loading base experiment classes as ARTIQ experiments that directly run. Currently, we place the ARTIQ experiments in `__repo__/experiments/run` and set up `artiq_master` to look for ARTIQ experiments only in this folder. ARTIQ experiment classes starting with an underscore will not be loaded into the experiment explorer.
+
+We put base environment files in `__repo__/experiments` and base experiment files in `__repo__/experiments/base`. They can be put anywhere but the `run` folder as long as code organization is clear. As ARTIQ discovers all experiments that inherit from `Experiment`, so they will discover base experiment classes imported in ARTIQ experiment files too. To avoid this, import base experiment modules only instead of import the base experiment class (e.g., import `...base_experiment_a as _a` and use `_a.BaseExperimentA` in the code).
+
+We can run an ARTIQ experiment from the scheduler. Another way to run the experiment is to use `artiq_run file_name.py` (not recommended).
+
+If you use the `-g` repository mode when starting the ARTIQ master, it will only use the code from the last commit. Uncommitted code is not used.
+
+### Pulse sequences
+
+An experiment that uses the ARTIQ hardware typically has a corresponding pulse sequence. The pulse sequence defines the RTIO control code, and can have nested sub pulse sequences. All pulse sequences are based on the `jax.Sequence` class, and should be placed in `__experiment_repo__/sequences`.
 
 ## Experiment pipelines
 
@@ -75,19 +87,3 @@ Also, the overhead with a RPC is typically much less than the compile time of a 
 All kernel code is run on the processor on the Kasli board. They may control the ARTIQ hardware using real-time input and output (RTIO) to output TTL and DDS pulses. RTIO means that the output of the pulse sequence is not determined at the time that the kernel starts to run. The output parameters may change depends on input events (_e.g._, TTL high/low, PMT counts). It takes time for the processor to compute the output parameters, so the output events must be scheduled at a time in the future. While the output sequence runs, the processor continuously programs more events in the output sequence. If the an output event is programmed before the current time, an `RTIOUnderflow` error is raised. The user must add more delay time between events to prevent `RTIOUnderflow` from happening.
 
 In some cases the experiment may not stop in case of an error (but the output may be incorrect), and an exception would not be raised (See [this discussion](https://github.com/m-labs/artiq/issues/1644)). Collisions are one of the most common errors among these. For these errors, `artiq_coremgmt log` must be run in the cmd to manually check.
-
-### Experiment loading
-
-When used with a repository to store experiments, in the dashboard experiment scheduler, only the committed changes run. All classes inheriting from `artiq.experiment.Experiment` are discovered as experiments, with the exception of experiment classes starting with an underscore `_` (good technique to hide utility experiments not needed in the dashboard). Another way to run the experiment is to use `artiq_run file_name.py`. `artiq_run` uses the latest version saved, instead of the code in the latest commit (needs to double check whether this is correct).
-
-### Experiments we run
-
-Experiments we run (note the distinction from a base experiment) need to inherit from a base experiment and an environment. The inheritance order must be (base_experiment, environment). Experiments we run should be placed in `__experiment_repo__/experiments`. See the experiments in jax/examples/experiments for some examples.
-
-### Tool experiments
-
-Tool experiments should be placed in `__experiment_repo__.experiments.tools`. These experiments are for special purposes (e.g., initialization or background running).
-
-### Pulse sequences
-
-An experiment that uses the ARTIQ hardware has a corresponding pulse sequence defined. The pulse sequence defines the RTIO control code, and can have nested sub pulse sequences. All pulse sequences are based on the `jax.Sequence` class, and should be placed in `__experiment_repo__/sequences`.
