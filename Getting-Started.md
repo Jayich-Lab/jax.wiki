@@ -45,7 +45,7 @@ ARTIQ control relies on `artiq_master`. It handles communications with the hardw
 
 We run `artiq_master` automatically when we run the `artiq` labrad server. If the `artiq` server is stopped, `artiq_master` is terminated too. The `artiq` server provides functions to control experiments and get/set DDS or TTL parameters.
 
-After running `artiq_master`, the ARTIQ dashboard can be opened by running `artiq_dashboard` in a command line. It connects to `artiq_master` and provides GUI to control ARTIQ. It can create and destroy GUIs based on PyQt5 on-demand in the dashboard while showing logs for all GUIs.
+After running `artiq_master`, the ARTIQ dashboard can be opened by ~running `artiq_dashboard` in a command line~ (we use our own dashboards). It connects to `artiq_master` and provides GUI to control ARTIQ. It can create and destroy GUIs based on PyQt5 on-demand in the dashboard while showing logs for all GUIs.
 
 ## ARTIQ applets
 
