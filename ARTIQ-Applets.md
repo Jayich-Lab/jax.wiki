@@ -41,7 +41,7 @@ After `__init__` method of the parent classes are called, we build the GUI, whic
 
 `connect_to_labrad` is a function defined in the `JaxApplet` class that connects to LabRAD to the IP address specified in the command line argument (default is the local computer) in another thread. We cannot connect to LabRAD in the main thread because `twisted` (which LabRAD requires) cannot work in the same event loop as `qasync` (which PyQt5 with asyncio requires).
 
-Because `connect_to_labrad` runs in a different thread, `self.connect_to_labrad` is not a blocking function (it will not wait for LabRAD to connect). If you add any code immediately after `connect_to_labrad` in the `__init__` function, there is no guarantee that the LabRAD connection will be made before the following code is ran. Instead, at the end of `connect_to_labrad`, it will call the `labrad_connected` method, which we need to reimplement in this class. Note the `async` and `await` keywords in the code below.
+Because `connect_to_labrad` runs in a different thread, `self.connect_to_labrad` is not a blocking function (it will not wait for LabRAD to connect). If you add any code immediately after `connect_to_labrad` in the `__init__` function, there is no guarantee that the LabRAD connection will be made before the following code is ran. Instead, at the end of `connect_to_labrad`, it will call the `labrad_connected` method, which we need to reimplement in this class. In `labrad_connected`, we connect to the server, populates the initial values, and listens to signals. Note the `async` and `await` keywords in the code below.
 
 ```python
     async def labrad_connected(self):
@@ -63,15 +63,18 @@ Because `connect_to_labrad` runs in a different thread, `self.connect_to_labrad`
         self.spinbox.blockSignal(False)
 
     async def connect_to_signals(self):
-        SIGNALID = 129484  # random integer. If the same client listens to two signals, they must use different IDs.
+        # random integer. If the same client listens to two signals, they must use different IDs.
+        SIGNALID = 129484
         await self.server.value_changed(SIGNALID)
         self.server.addListener(listener=self.server_value_changed,  # will be defined later
                                 source=None, ID=SIGNALID)
 ```
 
+We also set up listeners for server connection and disconnection. These listeners enable us to disable the GUI when the server disconnects, and enable the GUI and initializes the values again when the server connects. They are not necessary, but they make the GUI more robust against server restarting.
+
 ```python
     def setup_cxn_listeners(self):
-        """Checks when the server is connected or disconnected."""
+        """Listens to when the server is connected or disconnected."""
         # To run any async function using LabRAD from a sync function,
         # we need to wrap the function with `self.run_in_labrad_loop`, which is defined in JaxApplet.
         self.cxn.add_on_connect("example_server", self.run_in_labrad_loop(self.server_connected))
@@ -81,3 +84,4 @@ Because `connect_to_labrad` runs in a different thread, `self.connect_to_labrad`
     def server_disconnected(self):
         self.setDisabled(True)  # disable the applet when the server is disconnected.
 ```
+
