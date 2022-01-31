@@ -35,9 +35,7 @@ To understand how ARTIQ is setup on a computer read:
 
 When managing ARTIQ on a computer [Utilities](https://m-labs.hk/artiq/manual-beta/utilities.html) is helpful.
 
-## Set up hardware and software
-
-Follow [hardware setup](https://github.com/Jayich-Lab/jax/wiki/Hardware-Setup) and [software setup](https://github.com/Jayich-Lab/jax/wiki/Software-Setup) pages.
+## [Setup a new Sinara system](https://github.com/Jayich-Lab/jax/wiki/Setup-a-new-Sinara-system)
 
 ## Run ARTIQ control software
 
