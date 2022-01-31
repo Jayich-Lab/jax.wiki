@@ -4,7 +4,7 @@ This page describes how to set up a new Sinara system.
 
 * Connect the Sinara system with DC power, ethernet, and external clock if applicable. I think external clock needs to be applied before the DC power. Find the ip address and change the ip address if needed (see manual).
 
-* Setup the software [software setup](https://github.com/Jayich-Lab/jax/wiki/Software-Setup).
+* Setup the software (see the setup computer page in our lab wiki).
 
 * Download or compile the gateware for kasli. If the system is supported by M-labs, likely a command `conda install artiq-board-kasli-ucsb` would work. This will download a gateware corresponding to latest M-labs master code. `ucsb` should be replaced by the variant name, found as the filename in https://git.m-labs.hk/M-Labs/sinara-systems/src/branch/master. Copy the entire `board-support` folder from .../anaconda3/envs/artiq/Lib/site-packages/artiq to C:\Users\scientist\code\artiq\artiq. If compiling, follow https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate. Flash the kasli with the new gateware (see manual). If the firmware was copied to C:\Users\scientist\code\artiq\artiq, it can be deleted after flashing.
 
