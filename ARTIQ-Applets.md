@@ -63,9 +63,10 @@ Because `connect_to_labrad` runs in a different thread, `self.connect_to_labrad`
         self.spinbox.blockSignal(False)
 
     async def connect_to_signals(self):
-        SIGNALID = 129484  # random integer. If the same client listens to two signals, they cannot use the same ID.
+        SIGNALID = 129484  # random integer. If the same client listens to two signals, they must use different IDs.
         await self.server.value_changed(SIGNALID)
-        self.server.addListener(listener=self.server_value_changed, source=None, ID=SIGNALID)  # will be defined later
+        self.server.addListener(listener=self.server_value_changed,  # will be defined later
+                                source=None, ID=SIGNALID)
 ```
 
 ```python
