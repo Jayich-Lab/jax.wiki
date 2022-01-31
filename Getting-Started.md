@@ -43,9 +43,15 @@ Follow [hardware setup](https://github.com/Jayich-Lab/jax/wiki/Hardware-Setup) a
 
 ARTIQ control relies on `artiq_master`. It handles communications with the hardware and scheduling experiments. It allows provides data saving and parameter storing capabilities but we don't use these capabilities. We use `vault` labrad server for data saving, and `parameter_bank` for storing parameters.
 
-We run `artiq_master` automatically when we run the `artiq` labrad server. If the `artiq` server is stopped, `artiq_master` is terminated too. The `artiq` server provides functions to control experiments and get/set DDS or TTL parameters.
+### ARTIQ master setup
 
-After running `artiq_master`, the ARTIQ dashboard can be opened by ~running `artiq_dashboard` in a command line~ (we use our own dashboards). It connects to `artiq_master` and provides GUI to control ARTIQ. It can create and destroy GUIs based on PyQt5 on-demand in the dashboard while showing logs for all GUIs.
+This section is only needed for computers that run experiments. We run `artiq_master` automatically when we run the `artiq` labrad server. If the `artiq` server is stopped, `artiq_master` is terminated too. The `artiq` server provides functions to control experiments and get/set DDS or TTL parameters.
+
+Copy "artiq_config.py" from `code/pydux/lib/config` to `code/config`. The computer may have a repository storing experiment-specific control code (e.g., spock/bones). The repository should be cloned in the "code" folder if not already there. Experiment-specific applets and experiments should be placed in this repository (ARTIQ experiment repository). Change "artiq_master_command" in `artiq_config.py` to `artiq_master -g -r __repository_path__ --experiment-subdir experiments\run`. `-g` allows repository version control with ARTIQ experiments, i.e., only code that has been committed will be used when running an experiment. [Git hooks](https://github.com/Jayich-Lab/artiq_exps/tree/main/.githooks) can be used to automatically refresh the repository. `--experiment-subdir` sets the subdirectory in the repository that all experiments are saved in.
+
+Create "experiment/tools" folder in the ARTIQ experiment repository. Add `__init__.py` in all new folders created. Create "initialize_sinara.py" and "pmt.py" in this folder. The two files should contain `_InitializeSinara` which inherits from `jax.experiments.common.initialize_sinara.InitializeSinara`, and `_PMT` which inherits from `jax.experiments.common.pmt.PMT`. Set "initialization_experiment" in `artiq_config.py` to `("experiments\\tools\\initialie_sinara.py", "_InitializeSinara")`, and set "background_experiment" in `artiq_config.py` to `("experiments\\tools\\pmt.py", "_PMT")`. The underscores hides the two experiment from the experiment scanner.
+
+After running `artiq` server, the ARTIQ dashboard can be opened by ~running `artiq_dashboard` in a command line~ (we use our own dashboards). It connects to `artiq_master` and provides GUI to control ARTIQ. It can create and destroy GUIs based on PyQt5 on-demand in the dashboard while showing logs for all GUIs.
 
 ## ARTIQ applets
 
