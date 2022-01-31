@@ -229,6 +229,10 @@ python -m repo.applets.example_applets 192.168.1.101
 
 ## Notes
 
+### LabRAD imports
+
+We cannot import `labrad` or any component of it (e.g. `labrad.units.WithUnit`) before `connect_to_labrad` finishes. They can be imported in the `labrad_connected` function if needed. You can assign an instance variable to it to keep a reference to the imported module.
+
 ### More command line arguments
 
 You can add more command line arguments if you want to. See https://github.com/m-labs/artiq/blob/master/artiq/applets/big_number.py#L25-L26 for an example.
