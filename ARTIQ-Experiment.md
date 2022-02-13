@@ -91,12 +91,35 @@ In some cases the experiment may not stop in case of an error (but the output ma
 
 ## How to write an ARTIQ experiment
 
-First, your experiment should inherit from a base experiment and a base environment.
+This section focuses on how to write an ARTIQ experiment that uses the Sinara hardware.
 
-Base experiment:
-* `JaxExperiment`: If your experiment does not interact with sinara hardware (it can use other LabRAD devices), this base experiment could be good.
-* `Scan`: This experiment provides pretty good starting point for almost all experiments that interacts with sinara hardware. Even if the experiment does not scan any variable, you can still use this class.
+First, the ARTIQ experiment should inherit from an base environment. Likely the base environment is a derived class from `SinaraEnvironment` that includes setup-specific helper functions.
 
-Base environment:
-* `JaxEnvironment`: If your experiment does not interact with sinara hardware (it can use other LabRAD devices), this base environment could be good.
-* `SinaraEnvironment`: If your experiment interacts with sinara hardware, your experiment should inherit from this environment (or a derived class of this environment). 
+Then, you should write an base experiment for the ARTIQ experiment. This base experiments defines how the experiment runs. This base experiment should inherit from `Scan` (in the future we might add more base experiments). The `Scan` class is written so it is relatively easy to scan a variable during the experiment (e.g. scanning laser detuning for a spectroscopy experiment). Even if the experiment does not scan any variable, you can still use this class.
+
+In the base experiment, the following class attributes must be defined:
+* `sequence_class`: The class that defines the actual pulse sequence (inheriting from `jax.Sequence`). Defining `sequence_class` is critical for the experiments to find all parameters that the pulse sequence needs. We will talk about this class later.
+* `experiment_parameters`: Parameters required by the experiment in addition to the parameters needed in the `sequence_class`.
+
+In the base experiment (see the docstring of `jax.Scan` first to help understand the following content), the following instance methods must be defined:
+* `self.prepare()`: This function is called when the ARTIQ experiment is the next in the experiment queue. The first line of this function should call `super().prepare()` to call parent class methods to load parameters, drift trackers, etc. After this line, `self.p` should be populated with all parameters required by the experiment, and `self.get_drift_tracker(drift_tracker_name)` should be ready to be used. In the `self.prepare()` function, `self.scanned_values` needs to be defined as a list or numpy.array of scanned values, that the experiment should loop through. If the experiment does not scan any variable, you can set the `self.scanned_values` to any list with one element, for example, `[0]`. Typically the pulse sequence class should be instantiated in this function too.
+* `self.kernel_loop(loop_index)`: This function is called once for each of the `self.scanned_values`. `loop_index` is the index of `self.scanned_values` from `0` to `len(self.scanned_values) - 1`. The experiment happens in this function. For most of the experiments, this function just need to call the `run` method of the pulse sequence object.
+
+Optional instance methods in the base experiment:
+* `self.host_startup()`, `self.host_cleanup()`, `self.kernel_before_loops()`, and `self.kernel_after_loops()`. See the `jax.Scan` class for details. Typically you need to call the `super()` method when overriding those methods.
+
+A pulse sequence class is used for each experiment to define the actual operation happening on the Sinara hardware. Typically this pulse sequence class inherits from `jax.Sequence`.
+
+The pulse sequence class must have the following class attributes defined:
+* `required_parameters`: A list of parameters used directly in this pulse sequence.
+* `required_subsequences`: A list of other pulse sequences classes used in this pulse sequence.
+
+The pulse sequence class must have the following instance methods:
+* `self.__init__(exp, parameter_group, ...)`: The constructor of the class. This first two arguments, `exp` and `parameter_group` should never be changed. More parameters can be added following if needed. The first line of the `__init__` function must call `super().__init__(exp, parameter_group)`. This sets `self.exp` to `exp`, and `self.p` to `parameter_group`. After this line, typically the pulse sequence class should register all devices it need and calculate all times / frequencies / amplitudes / phases in machine units to remove computational-heavy jobs from the kernel code. All of these work can be defined in another function, e.g. `self.setup(...)` for better code organization.
+* `self.run(...)`: This is a kernel function that defines the actual pulse sequence.
+
+Finally, an ARTIQ experiment inherits from both the base experiment defined above, and the base environment chosen. This class must have the following class attribute defined:
+* `experiment_parameters`: This should typically be a list composed of the base environment's `experiment_parameters` and the base experiment's `experiment_parameters`.
+* `sequence_classes`: A list of pulse sequences classes needed. This should typically be simply `[BaseExperimentClass.sequence_class]`.
+
+If everything is set up correctly, the ARTIQ experiment is ready to be run and tested!
