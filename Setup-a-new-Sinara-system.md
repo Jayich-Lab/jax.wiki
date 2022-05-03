@@ -32,3 +32,7 @@ Nix installation in ubuntu docker: See https://github.com/OdysLam/ddapptools/blo
 Shares host files with a docker container (useful for sharing installation file of Xilinx Vivado): https://stackoverflow.com/a/24641998/4696323
 
 Current version of Vivado used by m-labs is 2021.1 (See https://git.m-labs.hk/M-Labs/nix-scripts/src/branch/master/artiq-fast/vivado.nix)
+
+## Firmware building with Kasli-SoC
+
+https://git.m-labs.hk/M-Labs/artiq-zynq
