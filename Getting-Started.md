@@ -1,7 +1,6 @@
 ## Links
 * [ARTIQ repository](https://github.com/m-labs/artiq)
 * [ARTIQ stable documentation](https://m-labs.hk/artiq/manual/)
-* [ARTIQ beta documentation](https://m-labs.hk/artiq/manual-beta/)
 
 ## ARTIQ introduction
 
@@ -15,14 +14,14 @@ The ARTIQ documentation is likely the most helpful source (though not complete a
 ### Writing experiments
 To understand ARTIQ, start by reading the important chapters in the ARTIQ manual. For writing an experiment you should read through the following (sequential) sections of the ARTIQ beta manual:
 
-* [ARTIQ Real-Time I/O Concepts](https://m-labs.hk/artiq/manual-beta/rtio.html) 
-* [Getting started with the core language](https://m-labs.hk/artiq/manual-beta/getting_started_core.html) 
-* [Compiler](https://m-labs.hk/artiq/manual-beta/compiler.html) 
-* [Getting started with the management system](https://m-labs.hk/artiq/manual-beta/getting_started_mgmt.html)
+* [ARTIQ Real-Time I/O Concepts](https://m-labs.hk/artiq/manual/rtio.html) 
+* [Getting started with the core language](https://m-labs.hk/artiq/manual/getting_started_core.html) 
+* [Compiler](https://m-labs.hk/artiq/manual/compiler.html) 
+* [Getting started with the management system](https://m-labs.hk/artiq/manual/getting_started_mgmt.html)
 
 When you write an experiment, you will also need to refer to 
-* [Core language reference](https://m-labs.hk/artiq/manual-beta/core_language_reference.html)
-* [Core drivers reference](https://m-labs.hk/artiq/manual-beta/core_drivers_reference.html) 
+* [Core language reference](https://m-labs.hk/artiq/manual/core_language_reference.html)
+* [Core drivers reference](https://m-labs.hk/artiq/manual/core_drivers_reference.html) 
 
 ..._a lot_.
 
@@ -30,10 +29,10 @@ When you write an experiment, you will also need to refer to
 ### Computer setup and management
 To understand how ARTIQ is setup on a computer read:
 
-* [Management system](https://m-labs.hk/artiq/manual-beta/management_system.html) 
-* [The environment](https://m-labs.hk/artiq/manual-beta/environment.html)
+* [Management system](https://m-labs.hk/artiq/manual/management_system.html) 
+* [The environment](https://m-labs.hk/artiq/manual/environment.html)
 
-When managing ARTIQ on a computer [Utilities](https://m-labs.hk/artiq/manual-beta/utilities.html) is helpful.
+When managing ARTIQ on a computer [Utilities](https://m-labs.hk/artiq/manual/utilities.html) is helpful.
 
 ## [Setup a new Sinara system](https://github.com/Jayich-Lab/jax/wiki/Setup-a-new-Sinara-system)
 
