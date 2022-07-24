@@ -63,6 +63,8 @@ Some other links about setup:
 
 * Empty array cannot be used in the kernel code, see https://github.com/m-labs/artiq/issues/1669.
 
+* If a class wants an empty `kernel_invariants`, note that it cannot be set to `{}`. `{}` is a dict, not a set.
+
 * Although not explicitly said in the documentation, some functions that interacts with the devices (e.g. `AD9910.set_mu`) changes the time cursor too.
 
 ## Applets
