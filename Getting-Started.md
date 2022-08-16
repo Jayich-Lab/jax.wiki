@@ -4,7 +4,15 @@
 
 ## ARTIQ introduction
 
-ARTIQ is software that allows real-time communication with ARTIQ-compatible hardware (_e.g._, [sinara hardware](https://github.com/sinara-hw), check the Wiki pages within). Typically, ARTIQ communicates with ethernet connections between the core device ([Kasli](https://github.com/sinara-hw/Kasli)), and enables controlling multiple Kasli's at the same time (DRTIO). Kaslis are typically connected together using fibers. Each Kasli can connect to a number of devices (_e.g._, TTL in/out boards (BNC/SMA DIO), rf synthesizers (Urukul), etc.), and controls these devices.
+Advanced Real-Time Infrastructure for Quantum physics (ARTIQ) is software that allows real-time communication with ARTIQ-compatible hardware (_e.g._, [sinara hardware](https://github.com/sinara-hw), check the Wiki pages within). 
+
+ARTIQ communicates with ethernet connections between the core device ([Kasli](https://github.com/sinara-hw/Kasli)). Kasil is described on the corresponding repository as "Kasli is low-cost FPGA carrier, capable of controlling at 12 Eurocard extension modules. It can act as either an ARTIQ central core device, or as a satellite connected to the master via DRTIO."
+
+From Paweł Kulik's Master's thesis:
+
+Distributed Real-Time Input/Output (DRTIO) Time and data transfer system that allows ARTIQ real-time I/O channels to be distributed among several satellite devices synchronized and controlled by a central core device. 
+
+ARTIQ can control multiple Kasli's at the same time via DRTIO. Kaslis are typically connected together using fibers. Each Kasli can connect to a number of devices (_e.g._, TTL in/out boards (BNC/SMA DIO), rf synthesizers (Urukul), etc.), and controls these devices.
 
 An distinction of ARTIQ with some other control platform (e.g., pulser) is that you can write code to run in Kasli. This allows writing complex pulse sequences without worrying about using up the memory in the device, and allows pulse sequences to be changed in real time.
 
