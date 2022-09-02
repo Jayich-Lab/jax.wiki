@@ -21,6 +21,8 @@ If you have an issue/question (that cannot be resolved within the group), you ca
 
 Follow the documentation for first-time setup. Some part of the documentation may be outdated (_e.g._, LED does not exist on Kasli v2.0). Some issues we have run into when first setting up a device:
 
+* `artiq_master` or other commands give a "failed to create process." error. The cause is unknown. It seems to happen with `venv` set ups. Installing artiq in the non-editable mode seems to help (`pip install path/to/artiq`).
+
 * Wrong Kasli firmware version. It should match the version of the artiq software used. Try `conda install artiq-board-kasli-ucsb` and refer to "Flashing gateware and firmware into the core device" section of the documentation. Some steps we took are listed below:
   - `conda install -c m-labs openocd`
   - `conda install artiq-board-kasli-ucsb`. The files are stored in artiq\board-support\kasli-ucsb. 
