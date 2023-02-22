@@ -63,14 +63,14 @@ from jax import InfiniteLoop, SinaraEnvironment
 class Experiment(InfiniteLoop, SinaraEnvironment):
     ...
 ```
-* This does not work because we only import the children object, however, the real initialization of the parent object happens in artiq code which take some arguement. So python wants to have a ```__init__()``` methed defined in our class, and pops a TypeError.
+This does not work because we only import the children object, however, the real initialization of the parent object happens in artiq code which take some arguement. So python wants to have a ```__init__()``` methed defined in our class, and pops a TypeError.
 The solution is to wrtie in this way:
 ```
 import jax
 class Experiment(jax.InfiniteLoop, jax.SinaraEnvironment):
     ...
 ```
-* This will work since we import the entire module including the initialization part.
+This will work since we import the entire module including the initialization part.
 
 * AUX_DAC mismatch error with Urukul: This happens typically after a Underflow error or sometimes other type of errors (_e.g._, sequence error). See https://github.com/m-labs/artiq/issues/940 and https://github.com/m-labs/artiq/issues/1141. Sometimes running the experiment again solves the problem. Sometimes the Kasli needs to be power cycled.
 
