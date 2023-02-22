@@ -57,6 +57,21 @@ Some other links about setup:
 
 * TypeError / AttributeError: Check types that you can use in a kernel. Note that the ARTIQ kernel only supports a subset of python functions, and only several numpy functions. ARTIQ does not support assigning a new experiment attribute in the kernel (the reason is that the attribute is undefined when the kernel finishes). ARTIQ does not support user-defined class instantiation in kernel right now, and does not guarantee that RPC can use a user-defined object (RPC can use basic ARTIQ types though). See https://github.com/m-labs/artiq/issues/1636.
 
+* If anyone want to write an experiment, and you want inherit a base experiment and a base environment. For example, 
+```
+from jax import InfiniteLoop, SinaraEnvironment
+class Experiment(InfiniteLoop, SinaraEnvironment):
+    ...
+```
+This does not work because we only import the children object, however, the real initialization of the parent object happens in artiq code which take some arguement. So python wants to have a ```__init__()``` methed defined in our class, and pops a TypeError.
+The solution is to wrtie in this way:
+```
+import jax
+class Experiment(jax.InfiniteLoop, jax.SinaraEnvironment):
+    ...
+```
+This will work since we import the entire module including the initialization part.
+
 * AUX_DAC mismatch error with Urukul: This happens typically after a Underflow error or sometimes other type of errors (_e.g._, sequence error). See https://github.com/m-labs/artiq/issues/940 and https://github.com/m-labs/artiq/issues/1141. Sometimes running the experiment again solves the problem. Sometimes the Kasli needs to be power cycled.
 
 * Sequence error: See the documentation, https://github.com/m-labs/artiq/issues/1081, and https://github.com/m-labs/artiq/issues/1637. Note that you will not see an exception for this error in the dashboard or in command-line output of artiq_master. You can see it in the core device log (`artiq_coremgmt log`). Note that this error can lead to many different results on the output pulse sequence. We have seen this error leading to disappearing of some DDS/TTL pulses, amplitude ramping when it should be constant, later pulse sequence error dependent on the state of a proceeding pulse, experiment stuck in run state and cannot finish, adding in RPCs or time delays changing the sequence behavior. See the links for possible ways to resolve the problem. Generally we should avoid rewinding a sequence too many times (try programming the sequence from early events to later events), avoid using pulses that spans many other events (separate a single `pulse` or `pulse_mu` to `on` and `off` events in such a case), and avoid doing many events at the same timestamp (they can be offset by 1 RTIO cycle, see `core.ref_multiplier`).
