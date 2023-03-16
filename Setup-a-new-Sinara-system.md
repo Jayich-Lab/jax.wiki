@@ -6,11 +6,28 @@ This page describes how to set up a new Sinara system.
 
 * Setup the software (see the setup computer page in our lab wiki).
 
-* Download or compile the gateware for kasli. If the system is supported by M-labs, likely a command `conda install artiq-board-kasli-ucsb` would work. This will download a gateware corresponding to latest M-labs master code. `ucsb` should be replaced by the variant name, found as the filename in https://git.m-labs.hk/M-Labs/sinara-systems/src/branch/master. Copy the entire `board-support` folder from .../anaconda3/envs/artiq/Lib/site-packages/artiq to C:\Users\scientist\code\artiq\artiq. If compiling, follow https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate. You need to substitute the files in the `board-support` folder with the same files in the compiled folder. Flash the kasli with the new gateware (see manual). If the firmware was copied to C:\Users\scientist\code\artiq\artiq, it can be deleted after flashing.
+* Download or compile the gateware for kasli. 
+
+### _We no longer use conda, the gateware website does not exist_
+
+> If the system is supported by M-labs, likely a command `conda install artiq-board-kasli-ucsb` would work. This will download a gateware corresponding to latest M-labs master code. `ucsb` should be replaced by the variant name, found as the filename in https://git.m-labs.hk/M-Labs/sinara-systems/src/branch/master.
+
+Copy the entire `board-support` folder from .../anaconda3/envs/artiq/Lib/site-packages/artiq to C:\Users\scientist\code\artiq\artiq. If compiling, follow https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate. You need to substitute the files in the `board-support` folder with the same files in the compiled folder. 
+
+> Flash the kasli with the new gateware (see manual). If the firmware was copied to C:\Users\scientist\code\artiq\artiq, it can be deleted after flashing.
+
+M-Labs tests and flashes the firmware to the latest stable ARTIQ release, so we don't have to flash unless custom/beta firmware is desired.
 
 * Generate a device_db.py file from the json configuration file. This file can be generated automatically with `python -m artiq.frontend.artiq_ddb_template your_variant.json -o device_db.py`. The device_db.py file should be placed in the folder that `artiq_master` runs in.
 
-* After all connections are made, try to ping `192.168.1.75` (Default sinara system IP) from the control computer. If this can be successfully done, the computer and the hardware are connected to the same network. Follow the ARTIQ manual to change the hardware IP to a different address (currently 76 is used for enterprise, and 77 is used for d7, and 78 is used for forge). Change the IP address in `devices_db.py` accordingly. Update this wiki page when setting up new hardware.
+* After all connections are made, try to ping `192.168.1.75` (Default sinara system IP) from the control computer. If this can be successfully done, the computer and the hardware are connected to the same network. Follow the ARTIQ manual to change the hardware IP to a different address. currently 
+* 192.168.1.77 is used for d7
+* 192.168.1.78 is used for forge
+* 192.168.1.79 is used for Enterprise
+
+_192.168.1.76 was used for enterprise on the for the old box, Dip is now prototyping on this_
+
+Change the IP address in `devices_db.py` accordingly. Update this wiki page when setting up new hardware.
 
 ## Changing a TTL bank between output and input
 
