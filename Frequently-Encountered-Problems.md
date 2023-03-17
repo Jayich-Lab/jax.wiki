@@ -43,6 +43,8 @@ Follow the documentation for first-time setup. Some part of the documentation ma
 
 ```afws_client ucsb build afws_client_download_firmware ucsb6 --rev "f3bf24d37433ed0fb0912f1d1385f077f0f18065```
 
+You will be prompted for login credentials after running this command. The credentials can be found [[here|https://github.com/Jayich-Lab/jwiki/wiki/Passwords#m-labs-afws]]
+
 Some other links about setup:
 * https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate (Details about building a firmware by yourself)
 * https://nixbld.m-labs.hk/project/artiq/channel/latest (You should be able to find the UCSB variant here)
