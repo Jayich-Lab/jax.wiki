@@ -4,7 +4,7 @@ This page describes how to set up a new Sinara system.
 
 * Connect the Sinara system with DC power, ethernet, and external clock if applicable. I think external clock needs to be applied before the DC power. Find the ip address and change the ip address if needed (see manual).
 
-* Setup the software (see the setup computer page in our lab wiki).
+* Setup the software per steps in the [[lab wiki|https://github.com/Jayich-Lab/jwiki/wiki/setup-a-new-computer]].
 
 * Download or compile the gateware for kasli. 
 
@@ -23,11 +23,11 @@ M-Labs tests and flashes the firmware to the latest stable ARTIQ release, so we 
 * After all connections are made, try to ping `192.168.1.75` (Default sinara system IP) from the control computer. If this can be successfully done, the computer and the hardware are connected to the same network. Follow the ARTIQ manual to change the hardware IP to a different address. currently 
 * 192.168.1.77 is used for d7
 * 192.168.1.78 is used for forge
-* 192.168.1.79 is used for Enterprise
+* 192.168.1.80 is used for Enterprise
 
 _192.168.1.76 was used for enterprise on the for the old box, Dip is now prototyping on this_
 
-Change the IP address in `devices_db.py` accordingly. Update this wiki page when setting up new hardware.
+Change the IP address in `device_db.py` accordingly. Update this wiki page when setting up new hardware.
 
 ## Changing a TTL bank between output and input
 
