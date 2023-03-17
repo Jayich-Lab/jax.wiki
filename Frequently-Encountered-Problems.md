@@ -39,7 +39,9 @@ Follow the documentation for first-time setup. Some part of the documentation ma
 
 * UART logging: When the ethernet does not work or is not stable, the UART interface through the micro USB connector provides a more reliable debugging tool for the core device. You can use PUTTY to do serial connection with the port. For Kasli-SoC, it is the second COM port associated with the connection (if COM12-14 show up after connecting the cable, the correct port is COM13). The serial baud rate is 115200 and the flow control is None. Other parameters do not need to be changed. Then after connection, it will continuously display the UART logging info. To test the connection, run `artiq-coremgmt log` in another cmd window (in the correct python environment) after the UART connection is made. If the UART connection is successful, a line showing a new connection should appear on PUTTY (assuming the `log` command finishes successfully in the other window). Try other COM ports if it is not succeeded.
 
-* AFWS client does not work: If the artiq package is installed via a method rather than `conda install artiq`, including editable installations or pip installations, the `artiq/_version.py` may not be set correctly and AFWS client may not work. In this case, you need to supply the `--rev <revision>` argument for `afws_client` too, where `<revision>` is the **full** SHA of the commit ID of the `artiq` repository.
+* AFWS client does not work: If the artiq package is installed via a method rather than `conda install artiq`, including editable installations or pip installations, the `artiq/_version.py` may not be set correctly and AFWS client may not work. In this case, you need to supply the `--rev <revision>` argument for `afws_client` too, where `<revision>` is the **full** SHA of the commit ID of the `artiq` repository. For example:
+
+```afws_client ucsb build afws_client_download_firmware ucsb6 --rev "f3bf24d37433ed0fb0912f1d1385f077f0f18065```
 
 Some other links about setup:
 * https://forum.m-labs.hk/d/75-configuring-a-custom-kalsi-crate (Details about building a firmware by yourself)
