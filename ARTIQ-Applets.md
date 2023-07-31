@@ -229,9 +229,9 @@ python -m repo.applets.example_applets 192.168.1.101
 
 ## Notes
 
-### LabRAD imports
+~~### LabRAD imports~~
 
-We cannot import `labrad` or any component of it (e.g. `labrad.units.WithUnit`) before `connect_to_labrad` finishes. They can be imported in the `labrad_connected` function if needed. You can assign an instance variable to it to keep a reference to the imported module.
+~~We cannot import `labrad` or any component of it (e.g. `labrad.units.WithUnit`) before `connect_to_labrad` finishes. They can be imported in the `labrad_connected` function if needed. You can assign an instance variable to it to keep a reference to the imported module.~~
 
 ### More command line arguments
 
